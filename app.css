@@ -23,3 +23,4 @@ input,textarea,select{font:inherit;width:100%;padding:12px;border:1px solid var(
 .li{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:none;padding:12px 0;align-items:center}.li:last-child{border-bottom:0}.li small{white-space:nowrap}
 details{border-top:1px solid var(--ln);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}.big{font-size:2em;font-weight:700;line-height:1.1}
 table{width:100%;border-collapse:collapse;font-size:.88em}td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:right}td:first-child,th:first-child{text-align:left}
+.mt{min-height:11em;border-color:var(--ac)}.mt p{margin:.45em 0}.fala{border-top:1px solid var(--ln);margin-top:12px;padding-top:4px}
