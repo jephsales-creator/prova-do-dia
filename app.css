@@ -24,3 +24,6 @@ input,textarea,select{font:inherit;width:100%;padding:12px;border:1px solid var(
 details{border-top:1px solid var(--ln);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}.big{font-size:2em;font-weight:700;line-height:1.1}
 table{width:100%;border-collapse:collapse;font-size:.88em}td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:right}td:first-child,th:first-child{text-align:left}
 .mt{min-height:11em;border-color:var(--ac)}.mt p{margin:.45em 0}.fala{border-top:1px solid var(--ln);margin-top:12px;padding-top:4px}
+.dia{list-style:none;padding:0;margin:12px 0 0}.se{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}.se>div{flex:1;min-width:0}.se .hr{min-width:2.4em;font-weight:700}.se.ok{color:var(--tx2)}
+.est{display:flex;height:12px}.est i{height:100%}.bar.est .e3{background:var(--ok)}.bar.est .e2{background:var(--ac);opacity:.65}.bar.est .e1{background:var(--ac);opacity:.3}.e3t{color:var(--ok)!important;font-weight:700}.e0t{opacity:.7}.cr{color:var(--er)}
+.rk{padding-left:1.4em;margin:0}.rk .li{border:0}
