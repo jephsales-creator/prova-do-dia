@@ -21,7 +21,7 @@ ACOES.desf=i=>{const x=S.co.ajl[+i];if(!x)return;S.co.aj[x.k]=x.de;S.co.ajl.spli
 /* ---------- blocos de tempo ---------- */
 ACOES.agora=m=>{S.lote={fim:(S.liq[hoje()]||0)+m*60,m:+m,d:hoje(),i:S.log.length,c:S.cd[hoje()]?.n||0};salvar();segueDia()};
 function segueDia(){const v=S.dia,d=hoje();if(S.ses)return ACOES.cont();if(S.bar&&S.bar.d===d&&S.bar.o!=='t')return tCard('b');if(!v||v.d!==d)return ir();const s=v.st,esp=s.p&&!s.c&&Date.now()<(v.tp||0)+DUAS;
- if(v.sim&&!s.p)return ACOES[v.sim]();if(!s.p)return ACOES.sp();if(!s.c&&!esp)return ACOES.sc();if(!s.e)return ACOES.se();if(!s.r)return ACOES.sr();if(!s.c)return ACOES.sc();if(!s.f)return ACOES.sf();ir()}
+ if(v.sim&&!s.p)return ACOES[v.sim]();if(!s.p)return ACOES.sp();if(s.t===0)return ACOES.st();if(!s.c&&!esp)return ACOES.sc();if(!s.e)return ACOES.se();if(!s.r)return ACOES.sr();if(!s.c)return ACOES.sc();if(!s.f)return ACOES.sf();ir()}
 function fimBloco(o){const l=S.lote;if(!l)return false;if(l.d!==hoje()){S.lote=null;return false}if(sim()||(S.liq[l.d]||0)<l.fim)return false;S.lote=null;const n=S.log.length-l.i,c=(S.cd[l.d]?.n||0)-l.c,f=Math.max(0,minutos(l.d)-Math.round((S.liq[l.d]||0)/60));salvar();
  tela(`<h1>Bloco de ${l.m} minutos feito</h1><div class="c"><p class="n">${[n&&`${n} ${n===1?'questão':'questões'}`,c&&`${c} ${c===1?'card':'cards'}`].filter(Boolean).join(' e ')||'Você manteve o ritmo'}. ${f?`Faltam ${horas(f)} da meta de hoje.`:'A meta de tempo de hoje está cumprida.'}</p><p>Pode parar aqui. Tudo fica guardado.</p></div><button class="p" data-a="sair">Parar por agora</button><button class="w" data-a="agora" data-v="10">Mais 10 minutos</button><button class="w" data-a="agora" data-v="20">Mais 20 minutos</button>`,false);return true}
 /* ---------- check-in da noite ---------- */
