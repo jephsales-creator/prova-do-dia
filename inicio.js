@@ -1,0 +1,6 @@
+'use strict';
+(async()=>{try{await abrir();const s=await ler('st');S=s?{...novoS(),...s,cfg:{...novoS().cfg,...s.cfg}}:novoS();GK=await ler('gk')||'';D=await ler('dados')}catch(e){console.error(e);M.innerHTML='<h1>Não abriu</h1><p>Este navegador não permite guardar dados. Saia da navegação privada e abra de novo.</p>';return}
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));
+ if(!D)return tCod();if(!D.sb){M.innerHTML='<h1>Atualizando</h1><p>Baixando as questões e os cards novos. Mantenha a internet ligada por alguns segundos.</p>';try{D=await baixar(await ler('cod'))}catch(e){console.warn(e);M.innerHTML='<h1>Falta baixar a atualização</h1><p>Conecte o iPhone à internet e abra o app de novo. Suas respostas estão guardadas.</p>';return}if(!D.sb){M.innerHTML='<h1>Atualização em andamento</h1><p>Tente de novo em alguns minutos. Suas respostas estão guardadas.</p>';return}}preparar();aplicar();ir();
+ try{const r=await fetch('versao.json',{cache:'no-store'});if(r.ok){const v=(await r.json()).v;if(v!==D.v&&!S.ses&&!S.bar&&!$('dialog[open]')){const c=await ler('cod');D=await baixar(c,v);preparar();aplicar();if(!$('#tabs').hidden)ir()}}}catch(e){console.info('sem atualização',e?.c||'')}
+})();
