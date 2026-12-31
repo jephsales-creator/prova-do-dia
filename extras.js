@@ -88,7 +88,7 @@ const cmdHtml=(d,t)=>{const L=cmdDe(d);return L.length?`<div class="sac"><h3>${t
 /* meta de 48 horas: questões inéditas do tópico principal, dentro da cota do dia; uma meta por vez */
 const m48F=()=>S.m48?S.m48.ids.filter(i=>S.qs[i]).length:0;
 function meta48(d){if(S.m48&&(m48F()>=S.m48.ids.length||S.m48.ate<d||S.m48.t[0]==='B'&&mais(d,1)>=BC))S.m48=null;const L=(S.vd?.d===d&&S.vd.it.length?S.vd.it:assuntosV(d));
- for(const[n,a]of L.entries()){const k=(CT[a.w]||[]).filter(c=>c.u===a.u&&c.k!=='g'&&vivoC(c,mais(d,1))).sort((x,y)=>pesoG(S.cs[y.i]||{})-pesoG(S.cs[x.i]||{})||x.n-y.n).slice(0,n?1:3);for(const c of k){const s=S.cs[c.i];if(!s)S.cs[c.i]={iv:1,n:0,due:mais(d,1),g:'e',u:d};else if(s.due>mais(d,1))s.due=mais(d,1)}}
+ for(const[n,a]of L.entries()){const k=(CT[a.w]||[]).filter(c=>c.u===a.u&&c.o&&!c.tq&&vivoC(c,mais(d,1))).sort((x,y)=>pesoG(S.cs[y.i]||{})-pesoG(S.cs[x.i]||{})||x.n-y.n).slice(0,n?1:3);for(const c of k){const s=S.cs[c.i];if(!s)S.cs[c.i]={iv:1,n:0,due:mais(d,1),g:'e',u:d};else if(s.due>mais(d,1))s.due=mais(d,1)}}
  if(S.m48||!L.length||mais(d,2)>AN||SIM[mais(d,1)]&&SIM[mais(d,2)])return;const a=L[0],b=a.t[0]==='A'?'C':'F',nq=(PERI[per(d)]?.[2]||12)>=24?14:10,bom=q=>!S.qs[q.i]&&!S.bad[q.i]&&q.t.some(t=>vivo(t,mais(d,1))),po=q=>(q.u===a.u?4:0)+(q.b===b?2:0),ids=emb((POR[a.w]||[]).filter(bom)).sort((x,y)=>po(y)-po(x)).slice(0,nq).map(q=>q.i);
  if(ids.length>=4)S.m48={u:a.u,w:a.w,t:a.t,d,ate:mais(d,2),ids,x:ids.filter(i=>QM[i].u===a.u).length}}
 const m48Dia=d=>{const m=S.m48;if(!m||d<=m.d)return[];const L=m.ids.filter(i=>QM[i]&&!S.qs[i]&&!S.bad[i]&&QM[i].t.some(t=>vivo(t,d)));return L.slice(0,d>=m.ate?7:Math.ceil(m.ids.length/2))};
